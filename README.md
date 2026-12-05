@@ -1,4 +1,6 @@
-# Rishabh Jha
+<p align="center">
+  <img src="assets/banner.png" alt="Rishabh Jha, Backend and ML Systems Engineer. Go, Rust, Python, C++." width="100%" />
+</p>
 
 **Backend & ML-systems engineer** · Go · Rust · Python · C++
 B.Tech CSE '28 (ADGIPS, GGSIPU) · Delhi NCR, India · Open to Summer 2027 SDE internships
