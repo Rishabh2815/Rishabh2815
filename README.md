@@ -1,187 +1,132 @@
-## Hi there 👋
-<!-- Rename to README.md and place in your profile repo: github.com/Rishabh2815/Rishabh2815 -->
+# Rishabh Jha
 
-<div align="center">
+**Backend & ML-systems engineer** · Go · Rust · Python · C++
+B.Tech CSE '28 (ADGIPS, GGSIPU) · Delhi NCR, India · Open to Summer 2027 SDE internships
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=190&section=header&text=Rishabh%20Jha&fontSize=58&fontColor=ffffff&fontAlignY=38&desc=Backend%20%26%20Systems%20Engineer&descSize=20&descAlignY=60" alt="Rishabh Jha - Backend and Systems Engineer" width="100%" />
+[LinkedIn](https://www.linkedin.com/in/rrishabh2815) · [rrishabh2815@gmail.com](mailto:rrishabh2815@gmail.com)
 
-<a href="https://github.com/Rishabh2815">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&pause=1200&color=2DD4BF&center=true&vCenter=true&width=720&height=40&lines=AI%2FML+%2B+backend+systems+engineering;MLOps%2C+observability%2C+reliable+data+pipelines;Go+%7C+Rust+%7C+Python+%7C+PostgreSQL+%7C+AWS;Open+to+Summer+2027+SDE+%2F+ML+platform+internships" alt="AI/ML and backend engineering focus" />
-</a>
+---
 
-<br/>
+I build backend systems where **latency, failure behaviour and observability** are part of the design, and where ML sits in the serving path and has to earn its place: it runs under a timeout budget, degrades safely, and is evaluated against a baseline.
 
-<a href="https://www.linkedin.com/in/rrishabh2815"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-<a href="mailto:rrishabh2815@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
-<img src="https://komarev.com/ghpvc/?username=Rishabh2815&style=for-the-badge&color=2c5364&label=PROFILE+VIEWS" alt="Profile views" />
+Every number below was measured by me, with the conditions stated next to it. Anything I haven't verified is labelled as such in the repo.
 
-</div>
+## Selected work
 
-<br/>
+| Project | What it is | Measured result (conditions in the repo) |
+|---|---|---|
+| [**Vigil**](https://github.com/Rishabh2815/Vigil) · [live](https://vigil-akeghw.fly.dev/) | Rust time-series engine with a crash-safe WAL, Gorilla compression and an online anomaly detector | 1.50M points/s ingest, p99 6.7 ms (1 vCPU, loopback). Detector F1 0.985 vs 0.74 for the best rolling-σ baseline on held-out synthetic data |
+| [**TraceBack**](https://github.com/Rishabh2815/TraceBack) · [live](https://traceback-snowy.vercel.app) | Incident investigator: spike detection, deploy correlation, runbook retrieval, evidence-linked reports | 120/120 healthy checkouts at 81.62 req/s across a 3-service Docker topology; queue drained (synthetic local traffic) |
+| [**Sentinel**](https://github.com/Rishabh2815/Sentinel) | Go API gateway with Redis sliding-window rate limiting and an ML bot-scoring service | p95 15.19 ms at 50 VUs; 99.17% of a 12,001-request bot flood rejected (k6, Docker Compose) |
 
-## `$ whoami`
+---
 
-```go
-package main
+### Vigil: streaming time-series engine with online anomaly detection
 
-type Engineer struct {
-	Name      string
-	Focus     []string
-	Education string
-	Location  string
-	Seeking   string
-}
-
-var rishabh = Engineer{
-	Name:      "Rishabh Jha",
-	Focus:     []string{"Distributed backend services", "Multi-threaded network software", "Systems design"},
-	Education: "B.Tech CSE, ADGIPS (GGSIPU) - expected 2028 - CGPA 8.0/10",
-	Location:  "Delhi NCR, India",
-	Seeking:   "SDE / Technology internship, Summer 2027",
-}
-```
-
-<br/>
-
-## By the numbers
-
-| **15.19 ms** | **99.17%** | **150 ms** | **200+** |
-| :---: | :---: | :---: | :---: |
-| p95 gateway latency at 50 VUs | bot-flood requests rejected (12,001 req at 200 req/s) | ML-scorer timeout, fail-open by design | LeetCode problems solved, Striver's SDE Sheet completed |
-
-<br/>
-
-## Engineering focus
-
-Computer Science undergraduate (B.Tech, 2028) building production-minded backend and ML systems: streaming inference, durable queues, observability, fault recovery, and reproducible evaluation. I focus on the full path from model behavior to reliable APIs and operations.
-
-## Featured projects
-
-### [Vigil - streaming time-series engine with online anomaly detection](https://github.com/Rishabh2815/Vigil)
-`Rust` `Time-series` `Online ML` `WAL` `Prometheus` `Grafana` `Docker`
-
-Built a single-node metrics service with Gorilla-compressed storage, a crash-safe write-ahead log, bounded shard queues, and online Holt/volatility detectors. On a held-out **synthetic** evaluation, the detector achieved **0.985 F1** (1.6 false positives per 100k points); one-core sandbox ingestion reached **1.50M points/s**. The README documents methodology and limitations.
-
-### [TraceBack - AI/ML incident investigation](https://github.com/Rishabh2815/TraceBack)
-`Python` `FastAPI` `PostgreSQL` `Durable workers` `Docker Compose` `Observability`
-
-Built an incident pipeline that correlates telemetry with deployments, retrieves runbook evidence, and produces traceable incident reports. Event ingestion and analysis-job creation are transactional; a PostgreSQL-backed worker uses leases, retries, and duplicate-safe processing. A local synthetic three-service run validated 120/120 successful checkouts at 81.62 requests/s. This is a local benchmark, not a production capacity claim.
-
-### [Sentinel - API gateway with ML-based bot detection](https://github.com/Rishabh2815/Sentinel)
-`Go` `Redis` `FastAPI` `scikit-learn` `Prometheus` `Grafana`
-
-Built a reverse-proxy gateway with atomic sliding-window rate limiting and a fail-open ML scoring service. Load testing recorded 15.19 ms p95 latency at 50 virtual users and rejected 99.17% of a 200 requests/s bot flood.
-
-## Earlier systems projects
-
-### RakshaGrid - verified hyperlocal SOS dispatch
-`Go` `React PWA` `Redis` `PostgreSQL` `WebSocket` `Docker` `Vercel`
-
-Geo-matches a verified SOS to the nearest available verified responder (security, wardens, volunteers) using Redis geospatial search, and auto-escalates if nobody acknowledges in time. Offline-first PWA so requests survive connectivity loss. Selected for the **Grand Finale of Yantrika 1.0** (Faculty of Technology, University of Delhi).
+`Rust` `Axum` `WAL` `Gorilla codec` `Prometheus` `Grafana` `Docker` `Fly.io`
 
 ```mermaid
 flowchart LR
-    A["React PWA<br/>IndexedDB queue + Background Sync"] -->|"SOS"| B["Go API<br/>JWT, multi-tenant"]
-    B --> C[("Redis GEO<br/>nearest verified responder")]
-    C --> D["WebSocket alert"]
-    D -->|"no ack in time"| E["Auto-escalate"]
-    E --> C
-    B --> F[("PostgreSQL<br/>append-only audit trail")]
-    F --> G["Admin compliance dashboard"]
+  C[Clients] -->|HTTP write| H[Axum: validate, limit, route]
+  H -->|"hash(series) % N, bounded queue"| S
+  subgraph S[N shard threads]
+    direction TB
+    Q[Drain queue] --> D[Holt + volatility detector per series]
+    D --> G[Gorilla chunks, bounded retention]
+    Q --> W[WAL append, group-commit fsync]
+  end
+  S --> M[Prometheus metrics] --> GR[Grafana]
 ```
 
-<br/>
+**Design decisions**
+- **Shard-per-core actors.** Each shard owns its series, WAL and detectors, so the data path takes no locks. Queues are bounded and full queues return `429 + Retry-After` instead of growing memory.
+- **Fail-stop on I/O errors.** A failed `fsync` is never retried; the shard goes read-only and `/readyz` turns red. Restart replays the durable prefix.
+- **ML with a negative result.** A streaming isolation forest was implemented, benchmarked and rejected on the data. The write-up is in the repo.
+- **Self-observing.** The engine feeds its own latency and queue metrics through its own detectors.
 
-### WireSpectra - multi-threaded deep packet inspection engine
-`C++` `PCAP` `TCP/IP` `TLS` `Multithreading` `CMake`
+**Measured** (1 vCPU, shared with the load generator, not extrapolated): 1.50M points/s at `fsync=interval:100`; 13M points recovered in 1.2 s; 40 `SIGKILL`s mid-request lost none of 525,000 acknowledged points; 12/12 injected bugs caught by a mutation check.
 
-Parses Ethernet/IP/TCP headers from PCAP captures, tracks connections in a 5-tuple flow table, identifies applications by extracting SNI from TLS Client Hello packets, and enforces per-flow blocking by source IP, application and domain. Hash-based flow affinity guarantees every packet of a connection reaches the same worker.
+**Known limits:** single node with no replication; stop-the-world WAL compaction (one 837 ms pause measured); detection quality measured on synthetic labelled data; Docker, Kubernetes, Fly and CI files are syntax-checked but not executed in my test environment.
+
+---
+
+### TraceBack: AI/ML incident investigation
+
+`Python` `FastAPI` `PostgreSQL` `Durable job queue` `Docker Compose`
 
 ```mermaid
 flowchart LR
-    A["PCAP input"] --> B["Parse<br/>Ethernet / IP / TCP"]
-    B --> C["Load-balancer threads<br/>hash the 5-tuple"]
-    C --> D1["Fast-path worker 1"]
-    C --> D2["Fast-path worker N"]
-    D1 & D2 --> E["Flow table, SNI classification,<br/>block rules"]
-    E --> F["Filtered PCAP<br/>per-application stats"]
+  E[Services emit events + deploys] -->|POST, 202 Accepted| A[FastAPI]
+  A -->|"one transaction: event + job"| P[(PostgreSQL)]
+  P --> W[Worker: leases, retries, crash reclaim]
+  W --> X[Anomaly windows] --> Y[Deploy correlation] --> Z[Runbook retrieval] --> R[Evidence-linked report]
+  R --> UI[Dashboard / API]
 ```
 
-<br/>
+**Design decisions**
+- **Transactional enqueue.** Telemetry and its analysis job commit together; the API returns `202` and a separate worker claims jobs with leases, retries with backoff and reclaims work after a crash (at-least-once, duplicate-safe).
+- **Deterministic by default.** The investigator cites only retrieved evidence. An optional OpenAI-compatible mode falls back to deterministic output if the provider call fails, and model confidence is treated as a label, not a probability.
+- **Versioned schema** through SQL migrations; PostgreSQL in Compose, SQLite for light local runs.
 
-## Tech stack
+**Measured** (synthetic local traffic, one Docker host): 120/120 healthy checkouts, 81.62 req/s, 120 correlated traces, 384 events, drained queue; PostgreSQL restart, duplicate delivery and retry checks recorded in `reports/`.
 
-<table>
-  <tr>
-    <td><b>Languages</b></td>
-    <td><img src="https://skillicons.dev/icons?i=go,cpp,py,js&theme=dark" alt="Go, C++, Python, JavaScript" /></td>
-  </tr>
-  <tr>
-    <td><b>Backend</b></td>
-    <td><img src="https://skillicons.dev/icons?i=fastapi,react&theme=dark" alt="FastAPI, React" /> &nbsp;REST, Microservices, WebSockets, JWT, Rate Limiting, TCP/IP, TLS</td>
-  </tr>
-  <tr>
-    <td><b>Data</b></td>
-    <td><img src="https://skillicons.dev/icons?i=postgres,redis&theme=dark" alt="PostgreSQL, Redis" /></td>
-  </tr>
-  <tr>
-    <td><b>Cloud and DevOps</b></td>
-    <td><img src="https://skillicons.dev/icons?i=aws,terraform,docker,git,github,vercel&theme=dark" alt="AWS, Terraform, Docker, Git, GitHub, Vercel" /> &nbsp;VPC, ALB/ASG, RDS, Route 53</td>
-  </tr>
-  <tr>
-    <td><b>Observability and ML</b></td>
-    <td><img src="https://skillicons.dev/icons?i=prometheus,grafana,sklearn&theme=dark" alt="Prometheus, Grafana, scikit-learn" /> &nbsp;k6 load testing</td>
-  </tr>
-  <tr>
-    <td><b>CS fundamentals</b></td>
-    <td>Data Structures and Algorithms, OOP, Operating Systems, DBMS, Computer Networks, System Design (HLD and LLD)</td>
-  </tr>
-</table>
+**Known limits:** the labelled evaluation is a single-case smoke test, not a statistical benchmark; the numbers are not a production capacity claim.
 
-<br/>
+---
 
-## Achievements
+### Sentinel: API gateway with ML-based bot detection
 
-- **Yantrika 1.0 Grand Finale** - RakshaGrid selected, organized by the Faculty of Technology, University of Delhi
-- **Striver's SDE Sheet** completed (C++ solutions on GitHub) and **200+ LeetCode** problems solved
-- **AWS Cloud Practitioner Essentials** certified
+`Go` `Redis (Lua)` `FastAPI` `scikit-learn` `k6` `Prometheus` `Grafana` `Docker`
 
-<br/>
+```mermaid
+flowchart LR
+  C[Client] --> G[Go reverse proxy]
+  G -->|atomic sliding window| R[(Redis, Lua script)]
+  G -->|"risk score, 150 ms timeout, fail-open"| M[FastAPI + scikit-learn scorer]
+  G --> U[Upstream service]
+  G --> O[Prometheus] --> GR[Grafana]
+```
 
-## GitHub activity
+**Design decisions**
+- **Atomic limiter.** The sliding-window check runs as a single Redis script, so counts stay correct under concurrent requests.
+- **ML as a bounded dependency.** The risk score tightens a client's limit in real time. If the scorer is slow or down, the gateway keeps serving and only detection degrades.
 
-<div align="center">
+**Measured** (k6, single machine, Docker Compose): p95 15.19 ms at 50 VUs; in a 200 req/s bot flood, 99.17% of 12,001 requests were rejected. That figure shows rate-limit enforcement, not ML accuracy.
 
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=Rishabh2815&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" alt="GitHub stats" />
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Rishabh2815&layout=compact&theme=tokyonight&hide_border=true" alt="Top languages" />
+---
 
-<img src="https://streak-stats.demolab.com?user=Rishabh2815&theme=tokyonight&hide_border=true" alt="GitHub streak" />
+## More systems
 
-</div>
+| Project | Summary |
+|---|---|
+| [**RakshaGrid**](https://github.com/Rishabh2815/RakshaGrid) · [live](https://rakshagrid-six.vercel.app) | Verified hyperlocal SOS dispatch: Go, Redis geospatial matching with auto-escalation, WebSocket alerts, JWT, multi-tenant PostgreSQL with an append-only audit trail, offline-first React PWA. Selected for the **Grand Finale of Yantrika 1.0** (University of Delhi) |
+| [**WireSpectra**](https://github.com/Rishabh2815/WireSpectra) | Multi-threaded C++ deep packet inspection engine: PCAP parsing, 5-tuple flow table, TLS SNI extraction, per-flow blocking, hash-based flow affinity across worker threads |
+| [**AWS Disaster Recovery**](https://github.com/Rishabh2815/AWS-Disaster-Recovery-Simulations.) | Warm-standby multi-region design in modular Terraform (network, compute, database, DNS failover) with RDS cross-region replicas and Route 53 failover. 135 s RTO and ~1 s RPO come from **local Docker/Lambda failover simulations**, not a live AWS deployment |
+| [DSA solutions](https://github.com/Rishabh2815/DSA-solutions) | Striver's SDE Sheet in C++; 200+ LeetCode problems |
 
-<br/>
+## How I work
 
-## Let's talk
+- **Measure, then claim.** Benchmarks ship with methodology, hardware and the raw output, and say what they do not show.
+- **Design the failure path first.** Timeouts, backpressure, fail-open versus fail-stop, crash recovery.
+- **Evaluate ML against a baseline.** Report the comparison, including the approaches that lost.
+- **Reproducible by default.** `docker compose up` or `make` targets, pinned configs, test and load scripts in the repo.
 
-I'm looking for **Summer 2027 SDE / Technology internships** where I can work on backend, distributed systems or networking problems. The fastest way to reach me is email: **rrishabh2815@gmail.com**.
+## Stack
 
-<div align="center">
+**Languages:** Go · Rust · Python · C++ · SQL · JavaScript
+**Backend & distributed systems:** REST, microservices, concurrency, write-ahead logging, durable job queues, rate limiting, backpressure, WebSockets, JWT, TCP/IP & TLS, FastAPI, Axum
+**ML:** scikit-learn, online anomaly detection, time-series forecasting, model evaluation, TF-IDF retrieval, LLM API integration
+**Data:** PostgreSQL · Redis (Lua, geospatial) · SQLite
+**Cloud & DevOps:** AWS (VPC, ALB/ASG, RDS, Route 53) · Terraform · Docker · Fly.io · Vercel
+**Testing & observability:** unit, integration, property-based and fault-injection testing · k6 · Prometheus · Grafana
+**Fundamentals:** DSA, OOP, operating systems, DBMS, computer networks, system design (HLD & LLD)
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=110&section=footer" alt="" width="100%" />
+## Credentials
 
-</div>
+- Yantrika 1.0 Grand Finale (RakshaGrid), organized by the Faculty of Technology, University of Delhi
+- AWS Cloud Practitioner Essentials
+- Striver's SDE Sheet completed; 200+ LeetCode problems
 
-<!--
-**Rishabh2815/Rishabh2815** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+## Reach me
 
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+Looking for **Summer 2027 SDE internships** in backend, distributed systems or ML infrastructure. Email is fastest: **rrishabh2815@gmail.com**
