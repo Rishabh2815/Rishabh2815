@@ -6,12 +6,12 @@
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=190&section=header&text=Rishabh%20Jha&fontSize=58&fontColor=ffffff&fontAlignY=38&desc=Backend%20%26%20Systems%20Engineer&descSize=20&descAlignY=60" alt="Rishabh Jha - Backend and Systems Engineer" width="100%" />
 
 <a href="https://github.com/Rishabh2815">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&pause=1200&color=2DD4BF&center=true&vCenter=true&width=720&height=40&lines=I+build+backend+systems+that+stay+fast+and+stay+up;Go+%7C+C%2B%2B+%7C+Distributed+Systems+%7C+Networking;Rate+limiting%2C+real-time+dispatch%2C+packet+inspection;Open+to+SDE+internships+-+Summer+2027" alt="Typing animation" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&pause=1200&color=2DD4BF&center=true&vCenter=true&width=720&height=40&lines=AI%2FML+%2B+backend+systems+engineering;MLOps%2C+observability%2C+reliable+data+pipelines;Go+%7C+Rust+%7C+Python+%7C+PostgreSQL+%7C+AWS;Open+to+Summer+2027+SDE+%2F+ML+platform+internships" alt="AI/ML and backend engineering focus" />
 </a>
 
 <br/>
 
-<a href="https://www.linkedin.com/in/rishabh-jha-756345368"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+<a href="https://www.linkedin.com/in/rrishabh2815"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 <a href="mailto:rrishabh2815@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 <img src="https://komarev.com/ghpvc/?username=Rishabh2815&style=for-the-badge&color=2c5364&label=PROFILE+VIEWS" alt="Profile views" />
 
@@ -51,24 +51,28 @@ var rishabh = Engineer{
 
 <br/>
 
+## Engineering focus
+
+Computer Science undergraduate (B.Tech, 2028) building production-minded backend and ML systems: streaming inference, durable queues, observability, fault recovery, and reproducible evaluation. I focus on the full path from model behavior to reliable APIs and operations.
+
 ## Featured projects
 
-### Sentinel - API gateway with ML-based bot detection
-`Go` `Redis` `Python (FastAPI, scikit-learn)` `Docker` `Prometheus` `Grafana` `k6`
+### [Vigil - streaming time-series engine with online anomaly detection](https://github.com/Rishabh2815/Vigil)
+`Rust` `Time-series` `Online ML` `WAL` `Prometheus` `Grafana` `Docker`
 
-A reverse-proxy gateway with Redis-backed atomic sliding-window rate limiting. A bot-scoring microservice adjusts each client's limit in real time, and it is a fail-open dependency, so a model outage degrades detection but never gateway availability. Load-tested with k6 on a Docker Compose stack.
+Built a single-node metrics service with Gorilla-compressed storage, a crash-safe write-ahead log, bounded shard queues, and online Holt/volatility detectors. On a held-out **synthetic** evaluation, the detector achieved **0.985 F1** (1.6 false positives per 100k points); one-core sandbox ingestion reached **1.50M points/s**. The README documents methodology and limitations.
 
-```mermaid
-flowchart LR
-    C([Client]) --> G["Go gateway<br/>reverse proxy"]
-    G <--> R[("Redis<br/>sliding-window limiter")]
-    G -->|"150ms timeout, fail-open"| M["FastAPI + scikit-learn<br/>bot risk score"]
-    M -.->|"adjusts rate limit"| G
-    G --> U([Upstream service])
-    G -.-> P["Prometheus"] -.-> Gr["Grafana"]
-```
+### [TraceBack - AI/ML incident investigation](https://github.com/Rishabh2815/TraceBack)
+`Python` `FastAPI` `PostgreSQL` `Durable workers` `Docker Compose` `Observability`
 
-<br/>
+Built an incident pipeline that correlates telemetry with deployments, retrieves runbook evidence, and produces traceable incident reports. Event ingestion and analysis-job creation are transactional; a PostgreSQL-backed worker uses leases, retries, and duplicate-safe processing. A local synthetic three-service run validated 120/120 successful checkouts at 81.62 requests/s. This is a local benchmark, not a production capacity claim.
+
+### [Sentinel - API gateway with ML-based bot detection](https://github.com/Rishabh2815/Sentinel)
+`Go` `Redis` `FastAPI` `scikit-learn` `Prometheus` `Grafana`
+
+Built a reverse-proxy gateway with atomic sliding-window rate limiting and a fail-open ML scoring service. Load testing recorded 15.19 ms p95 latency at 50 virtual users and rejected 99.17% of a 200 requests/s bot flood.
+
+## Earlier systems projects
 
 ### RakshaGrid - verified hyperlocal SOS dispatch
 `Go` `React PWA` `Redis` `PostgreSQL` `WebSocket` `Docker` `Vercel`
